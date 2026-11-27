@@ -8,6 +8,7 @@ import sampleData from "./data/sample-data";
 import { setInitialData } from "./features/expenses/expenseSlice";
 import type { TripData } from "./types";
 
+
 let initialData: TripData = sampleData;
 
 try {
