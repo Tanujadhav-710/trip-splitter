@@ -1,3 +1,4 @@
+
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
@@ -8,6 +9,41 @@ import sampleData from "./data/sample-data";
 import { setInitialData } from "./features/expenses/expenseSlice";
 import type { TripData } from "./types";
 
+function isValidTripData(data: unknown): data is TripData {
+  if (typeof data !== "object" || data === null) {
+    return false;
+  }
+
+  const candidate = data as Record<string, unknown>;
+
+  if (
+    !Array.isArray(candidate.members) ||
+    !Array.isArray(candidate.expenses)
+  ) {
+    return false;
+  }
+
+  const validMembers = candidate.members.every(
+    (member) =>
+      typeof member.id === "string" &&
+      typeof member.name === "string"
+  );
+
+  const validExpenses = candidate.expenses.every(
+    (expense) =>
+      typeof expense.id === "string" &&
+      typeof expense.description === "string" &&
+      typeof expense.amount === "number" &&
+      Number.isInteger(expense.amount) &&
+      typeof expense.paidBy === "string" &&
+      typeof expense.date === "string" &&
+      typeof expense.category === "string" &&
+      typeof expense.split === "object" &&
+      expense.split !== null
+  );
+
+  return validMembers && validExpenses;
+}
 
 let initialData: TripData = sampleData;
 
@@ -17,15 +53,8 @@ try {
   if (savedData) {
     const parsedData: unknown = JSON.parse(savedData);
 
-    if (
-      typeof parsedData === "object" &&
-      parsedData !== null &&
-      "members" in parsedData &&
-      "expenses" in parsedData &&
-      Array.isArray(parsedData.members) &&
-      Array.isArray(parsedData.expenses)
-    ) {
-      initialData = parsedData as TripData;
+    if (isValidTripData(parsedData)) {
+      initialData = parsedData;
     }
   }
 } catch {
