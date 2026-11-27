@@ -35,7 +35,7 @@ Install Node.js and npm.
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Tanujadhav-710/trip-splitter.git
 ```
 
 Move into the project folder:
